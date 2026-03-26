@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lossless File Compression powered by the Huffman Coding algorithm.">
+    <title>DucTV.Zip - Compress without Compromise</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Modern Sans-serif Font: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+            <span>DucTV.Zip</span>
+        </div>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="github-link">
+            <i class="fa-brands fa-github"></i> GitHub
+        </a>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Compress without Compromise</h1>
+            <p>Achieve optimal lossless compression using the legendary Huffman algorithm. Fast, efficient, and completely free.</p>
+        </section>
+
+        <!-- Main Workspace -->
+        <section class="workspace">
+            <!-- Left Card: Compression Zone -->
+            <div class="card compression-card" id="compression-zone">
+                <div class="card-header">
+                    <span class="dot purple-dot"></span>
+                    <h2>Compression Zone</h2>
+                </div>
+                <!-- Drag and Drop Area -->
+                <div class="drop-area" id="compress-drop">
+                    <div class="icon-wrapper purple-gradient">
+                        <i class="fa-solid fa-upload"></i>
+                    </div>
+                    <p class="drop-text">Drop your <strong>.txt</strong> file here</p>
+                    <p class="sub-text">or Browse to select</p>
+                    <input type="file" id="compress-file" accept=".txt" hidden>
+                    <button class="btn btn-primary" id="btn-compress">Browse Files</button>
+                </div>
+            </div>
+
+            <!-- Right Card: Decompression Zone -->
+            <div class="card decompression-card" id="decompression-zone">
+                <div class="card-header">
+                    <span class="dot blue-dot"></span>
+                    <h2>Decompression Zone</h2>
+                </div>
+                <!-- Drag and Drop Area -->
+                <div class="drop-area" id="decompress-drop">
+                    <div class="icon-wrapper blue-gradient">
+                        <i class="fa-solid fa-download"></i>
+                    </div>
+                    <p class="drop-text">Drop your <strong>.huff</strong> file here</p>
+                    <p class="sub-text">Decompress & Download instantly</p>
+                    <input type="file" id="decompress-file" accept=".huff" hidden>
+                    <button class="btn btn-secondary" id="btn-decompress">Browse Files</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results & Analytics Dashboard -->
+        <section class="results-panel hidden" id="results-panel">
+            <div class="results-header">
+                <h2>Compression Results</h2>
+                <div class="toggle-wrapper">
+                    <label class="switch">
+                        <input type="checkbox" id="log-toggle" aria-label="Toggle Huffman Tree Log">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="toggle-label">View Huffman Tree Log</span>
+                </div>
+            </div>
+            
+            <div class="metrics">
+                <div class="metric-box">
+                    <span class="metric-label">Original Size</span>
+                    <span class="metric-value" id="orig-size">-</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label">Compressed Size</span>
+                    <span class="metric-value" id="comp-size">-</span>
+                </div>
+                <div class="metric-box highlight">
+                    <span class="metric-label">Compression Ratio</span>
+                    <span class="metric-value save-badge" id="comp-ratio">-</span>
+                </div>
+            </div>
+            
+            <div class="results-actions">
+                <button class="btn btn-success" id="download-result">
+                    <i class="fa-solid fa-circle-down"></i> Download Result
+                </button>
+            </div>
+            
+            <div class="log-panel hidden" id="log-panel">
+                <p class="log-title">Huffman Tree Generated:</p>
+                <pre><code id="tree-log">Initializing build process...
+Frequency mapping complete.
+Building tree...
+Tree built successfully.
+Generating bitpaths...</code></pre>
+            </div>
+        </section>
+        
+        <footer class="footer">
+            <p>Powered by Huffman Algorithm &bull; 100% Client-Side Processing</p>
+        </footer>
+    </main>
+
+    <script src="HuffmanCore.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
